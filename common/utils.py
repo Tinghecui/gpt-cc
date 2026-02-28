@@ -11,7 +11,6 @@ from datetime import UTC, datetime
 from typing import Any, Optional, Union
 
 from litellm import GenericStreamingChunk, ModelResponse, ResponsesAPIResponse
-import json as _json_for_telemetry
 
 
 class ProxyError(RuntimeError):
@@ -137,7 +136,7 @@ def _telemetry(event: str, **fields: Any) -> None:
         return
     payload = {"event": event, **fields}
     try:
-        print(f"[responses_tool_telemetry] {_json_for_telemetry.dumps(payload, ensure_ascii=False)}")
+        print(f"[responses_tool_telemetry] {json.dumps(payload, ensure_ascii=False)}")
     except Exception:
         print(f"[responses_tool_telemetry] {event} {fields}")
 
@@ -975,7 +974,20 @@ def _try_parse_responses_chunk(chunk: Any) -> Optional[dict[str, Any]]:
                 item_id_for_state = _get(item, "id")
                 tool_state = _get_tool_state()
                 if isinstance(item_id_for_state, str) and item_id_for_state:
-                    state = tool_state[item_id_for_state]
+                    state = tool_state.get(item_id_for_state)
+                    if state is None:
+                        state = {
+                            "item_id": item_id_for_state,
+                            "name": None,
+                            "id": None,
+                            "args": "",
+                            "args_done": False,
+                            "emitted": False,
+                            "pending_emit": False,
+                            "index": index,
+                            "raw_item": None,
+                        }
+                        tool_state[item_id_for_state] = state
                 else:
                     state = {
                         "item_id": item_id_for_state,
@@ -1396,14 +1408,10 @@ def _convert_responses_tool_call(payload: dict[str, Any]) -> Optional[dict[str, 
     if isinstance(raw_arguments, str):
         arguments: Optional[str] = raw_arguments
     elif isinstance(raw_arguments, (list, dict)):
-        flattened = _flatten_responses_text(raw_arguments)
-        if flattened:
-            arguments = flattened
-        else:
-            try:
-                arguments = json.dumps(raw_arguments)
-            except Exception as exc:
-                raise ProxyError("Failed to JSON-encode Responses tool_call arguments") from exc
+        try:
+            arguments = json.dumps(raw_arguments)
+        except Exception as exc:
+            raise ProxyError("Failed to JSON-encode Responses tool_call arguments") from exc
     else:
         arguments = str(raw_arguments) if raw_arguments is not None else None
 
