@@ -22,6 +22,7 @@ from litellm import (
 )
 
 from claude_code_proxy.route_model import ModelRoute
+from claude_code_proxy.proxy_config import ENFORCE_ONE_TOOL_CALL_PER_RESPONSE
 from common.config import (
     ENABLE_STREAM_DIAGNOSTIC_LOGS,
     STREAM_DIAGNOSTIC_SLOW_GAP_MS,
@@ -279,8 +280,8 @@ class RoutedRequest:
             # TODO What's a more reasonable way to decide when to unset
             #  temperature ?
             self.params_complapi.pop("temperature", None)
-            logger.info(
-                f"[DEBUG] Before conversion - params_complapi has 'stream': {self.params_complapi.get('stream')}"
+            logger.debug(
+                f"Before conversion - params_complapi has 'stream': {self.params_complapi.get('stream')}"
             )
 
         # For Langfuse
@@ -363,6 +364,12 @@ class RoutedRequest:
             "如果用户使用英文，请用英文回复。始终适应用户正在使用的语言。"
         )
 
+        # 单工具调用限制 - 每次响应只调用一个工具
+        if ENFORCE_ONE_TOOL_CALL_PER_RESPONSE:
+            system_prompt_items.append(
+                "* IMPORTANT: You must make only ONE tool call per response. Never make multiple tool calls in a single response."
+            )
+
         if system_prompt_items:
             # append the system prompt as the last message in the context
             self.messages_complapi.append(
@@ -407,10 +414,9 @@ class ClaudeCodeRouter(CustomLLM):
 
             if routed_request.model_route.use_responses_api:
                 # Backend requires stream=True, so we collect chunks and build final response
-                logger.info(
-                    f"[DEBUG completion] Calling responses with model={routed_request.model_route.target_model}"
+                logger.debug(
+                    f"completion: Calling responses with model={routed_request.model_route.target_model}"
                 )
-                logger.info(f"[DEBUG completion] params_respapi: {routed_request.params_respapi}")
 
                 try:
                     resp_stream = litellm.responses(
@@ -499,12 +505,7 @@ class ClaudeCodeRouter(CustomLLM):
 
             if routed_request.model_route.use_responses_api:
                 # Backend requires stream=True, so we collect chunks and build final response
-                logger.info(f"[DEBUG] Calling aresponses with model={routed_request.model_route.target_model}")
-                logger.info(f"[DEBUG] params_respapi keys: {list(routed_request.params_respapi.keys())}")
-                logger.info(f"[DEBUG] params_respapi contains 'stream': {'stream' in routed_request.params_respapi}")
-                logger.info(f"[DEBUG] params_respapi full content: {routed_request.params_respapi}")
-                logger.info(f"[DEBUG] messages_respapi count: {len(routed_request.messages_respapi)}")
-                logger.info(f"[DEBUG] timeout: {timeout}, headers: {headers}")
+                logger.debug(f"acompletion: Calling aresponses with model={routed_request.model_route.target_model}")
 
                 try:
                     resp_stream: BaseResponsesAPIStreamingIterator = await litellm.aresponses(
@@ -529,7 +530,7 @@ class ClaudeCodeRouter(CustomLLM):
                 async for chunk in resp_stream:
                     final_response = chunk
                 response_respapi = _extract_completed_response(final_response)
-                print(f"[DEBUG acompletion] after extract: type={type(response_respapi).__name__}, has .output={hasattr(response_respapi, 'output')}", flush=True)
+                logger.debug(f"acompletion: after extract: type={type(response_respapi).__name__}, has .output={hasattr(response_respapi, 'output')}")
                 response_complapi: ModelResponse = convert_respapi_to_model_response(response_respapi)
 
             else:
