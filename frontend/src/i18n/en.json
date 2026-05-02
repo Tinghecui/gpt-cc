@@ -1,0 +1,316 @@
+{
+  "app": {
+    "name": "reclaude",
+    "tagline": "Multi-tenant Claude API gateway"
+  },
+  "admin": {
+    "nav": {
+      "title": "Admin",
+      "stats": "Dashboard",
+      "accounts": "Accounts",
+      "proxies": "Proxies",
+      "backToApp": "Back to App"
+    },
+    "accounts": {
+      "title": "Account Pool",
+      "subtitle": "Manage Claude Max accounts for request routing",
+      "add": "Add Account",
+      "refresh": "Refresh Token",
+      "suspend": "Suspend",
+      "resume": "Resume",
+      "empty": "No accounts yet. Add a Claude Max account to get started.",
+      "table": {
+        "email": "Email",
+        "status": "Status",
+        "tier": "Tier",
+        "usage": "Daily Usage",
+        "lastUsed": "Last Used",
+        "lastError": "Last Error"
+      },
+      "status": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "revoked": "Revoked",
+        "cooldown": "Cooldown"
+      },
+      "createDialog": {
+        "title": "Add Account",
+        "emailLabel": "Email",
+        "displayNameLabel": "Display Name",
+        "sessionTokenLabel": "Session Token",
+        "sessionTokenPlaceholder": "Paste the session token from browser cookies",
+        "tierLabel": "Tier",
+        "dailyLimitLabel": "Daily Limit",
+        "dailyLimitHelp": "0 = unlimited"
+      },
+      "editDialog": {
+        "title": "Edit Account",
+        "newTokenLabel": "New Session Token",
+        "newTokenPlaceholder": "Leave empty to keep current token"
+      },
+      "deleteConfirm": {
+        "title": "Delete Account?",
+        "body": "This will remove the account from the pool. Active sessions may be interrupted."
+      }
+    },
+    "proxies": {
+      "title": "Proxy Pool",
+      "subtitle": "Manage egress and hop proxies for request routing",
+      "add": "Add Proxy",
+      "test": "Test Connection",
+      "suspend": "Suspend",
+      "resume": "Resume",
+      "unreachable": "Unreachable",
+      "empty": "No proxies yet. Add a proxy to enable request routing.",
+      "table": {
+        "name": "Name",
+        "type": "Type",
+        "address": "Address",
+        "status": "Status",
+        "priority": "Priority",
+        "region": "Region",
+        "latency": "Latency"
+      },
+      "type": {
+        "egress": "Egress",
+        "hop": "Hop"
+      },
+      "status": {
+        "active": "Active",
+        "suspended": "Suspended",
+        "dead": "Dead"
+      },
+      "createDialog": {
+        "title": "Add Proxy",
+        "nameLabel": "Name",
+        "typeLabel": "Type",
+        "protocolLabel": "Protocol",
+        "hostLabel": "Host",
+        "portLabel": "Port",
+        "usernameLabel": "Username",
+        "passwordLabel": "Password",
+        "priorityLabel": "Priority",
+        "priorityHelp": "Higher = more preferred",
+        "regionLabel": "Region"
+      },
+      "editDialog": {
+        "title": "Edit Proxy",
+        "newPasswordLabel": "New Password",
+        "passwordPlaceholder": "Leave empty to keep current"
+      },
+      "deleteConfirm": {
+        "title": "Delete Proxy?",
+        "body": "This will remove the proxy from the pool immediately."
+      }
+    },
+    "stats": {
+      "title": "Dashboard",
+      "subtitle": "Real-time overview of system status",
+      "accounts": "Total Accounts",
+      "proxies": "Total Proxies",
+      "todayRequests": "Today's Requests",
+      "todayTokens": "Today's Tokens",
+      "successRate": "Success rate",
+      "chartsComingSoon": "Charts coming soon",
+      "chartsDescription": "Request trends and model distribution charts will be available in a future update."
+    }
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "copy": "Copy",
+    "copied": "Copied",
+    "ok": "OK",
+    "close": "Close",
+    "loading": "Loading...",
+    "submit": "Submit",
+    "create": "Create",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "yes": "Yes",
+    "no": "No",
+    "edit": "Edit",
+    "search": "Search",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "actions": "Actions",
+    "createdAt": "Created at",
+    "lastUsed": "Last used",
+    "never": "Never",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "send": "Send",
+    "verifying": "Verifying..."
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Create one",
+      "forgotPassword": "Forgot password?",
+      "emailLabel": "Email",
+      "passwordLabel": "Password"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Sign up to get started",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Sign in",
+      "emailLabel": "Email",
+      "codeLabel": "Verification code",
+      "passwordLabel": "Password",
+      "sendCode": "Get code",
+      "codeSent": "Code sent",
+      "codeResend": "Resend in {{seconds}}s",
+      "devCodeNotice": "Dev mode code: {{code}}",
+      "passwordHint": "At least 8 characters"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "subtitle": "Recover access to your account",
+      "comingSoon": "This feature is coming soon.",
+      "backToLogin": "Back to sign in"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "keys": "API Keys",
+    "devices": "Devices",
+    "profile": "Profile",
+    "admin": "Admin Panel",
+    "logout": "Sign out",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "account": "Account"
+  },
+  "app_pages": {
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Last 7 days at a glance",
+      "welcome": "Welcome back, {{name}}",
+      "cards": {
+        "requests": "Requests",
+        "inputTokens": "Input tokens",
+        "outputTokens": "Output tokens",
+        "cacheHit": "Cache read tokens"
+      },
+      "daily": "Daily breakdown",
+      "noData": "No usage yet. Create an API key to get started.",
+      "ctaCreateKey": "Create your first API key"
+    },
+    "keys": {
+      "title": "API Keys",
+      "subtitle": "Manage keys used by Claude Code CLI",
+      "createButton": "Create key",
+      "empty": "No API keys yet. Create one to start using the proxy.",
+      "table": {
+        "name": "Name",
+        "masked": "Key",
+        "createdAt": "Created",
+        "lastUsed": "Last used"
+      },
+      "createDialog": {
+        "title": "Create API key",
+        "nameLabel": "Key name",
+        "namePlaceholder": "e.g. laptop, work, ci",
+        "submit": "Create"
+      },
+      "createdDialog": {
+        "title": "Save your API key",
+        "warning": "This is the only time you'll see this key. Store it somewhere safe.",
+        "keyLabel": "Plain text key",
+        "done": "I've saved it"
+      },
+      "deleteConfirm": {
+        "title": "Delete API key?",
+        "body": "This will revoke the key immediately. This cannot be undone."
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "subtitle": "Update your account information",
+      "emailLabel": "Email (read only)",
+      "displayNameLabel": "Display name",
+      "avatarUrlLabel": "Avatar URL",
+      "saveSuccess": "Profile updated"
+    },
+    "devices": {
+      "title": "My Devices",
+      "subtitle": "Manage devices authorized to use your account",
+      "quota": "{{used}} / {{max}} devices used",
+      "empty": "No devices yet",
+      "table": {
+        "name": "Device Name",
+        "lastIp": "Last IP",
+        "lastUsed": "Last Used",
+        "createdAt": "Created"
+      },
+      "deleteConfirm": {
+        "title": "Delete this device?",
+        "body": "This will revoke access for this device. You can re-authorize it later."
+      }
+    }
+  },
+  "cli_auth": {
+    "title": "CLI Authorization",
+    "device_name": "Device",
+    "client_version": "Client",
+    "user_code": "Verification code",
+    "created_at": "Requested",
+    "expires_in": "Expires in {{seconds}}s",
+    "approve": "Approve",
+    "deny": "Deny",
+    "must_login": "Please sign in to approve",
+    "status_pending": "Pending your decision",
+    "status_approved": "Approved — return to your CLI",
+    "status_denied": "Denied",
+    "status_expired": "Session expired",
+    "status_consumed": "Authorization already used",
+    "not_found": "Invalid or expired code",
+    "back_to_dashboard": "Back to dashboard",
+    "back_to_login": "Sign in"
+  },
+  "errors": {
+    "validation_error": "Please check the form for errors.",
+    "email_taken": "This email is already registered.",
+    "invalid_credentials": "Email or password is incorrect.",
+    "email_code_invalid": "Verification code is invalid.",
+    "email_code_expired": "Verification code has expired.",
+    "email_code_too_frequent": "Please wait a moment before requesting another code.",
+    "unauthorized": "Please sign in to continue.",
+    "forbidden": "You don't have permission to do that.",
+    "not_found": "Resource not found.",
+    "internal_error": "Something went wrong. Please try again.",
+    "invalid_api_key": "API key is invalid.",
+    "network_error": "Network error. Check your connection.",
+    "unknown": "Unknown error.",
+    "device_limit_reached": "Device limit reached",
+    "no_available_account": "Service temporarily unavailable",
+    "subscription_expired": "Subscription expired",
+    "authorization_pending": "Awaiting approval",
+    "cli_session_not_found": "Invalid authorization code",
+    "cli_session_expired": "Authorization expired",
+    "cli_session_denied": "Authorization denied",
+    "cli_session_already_consumed": "Already used",
+    "fields": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email",
+      "passwordRequired": "Password is required",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "codeRequired": "Verification code is required",
+      "codeFormat": "Code must be 6 digits",
+      "nameRequired": "Name is required"
+    }
+  }
+}
