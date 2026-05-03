@@ -367,7 +367,7 @@ async def health_check_loop():
 - 不做账号自动注册/购买
 - 不做 session_token 自动获取（需手动从浏览器复制）
 - 不做代理自动发现
-- 不做多租户（单管理员）
+- 单管理员模式，不做权限分级
 - 不做计费/订单（Wave 4）
 - 不做 MFA（Wave 4）
 

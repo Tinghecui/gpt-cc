@@ -1,8 +1,8 @@
 # reclaude-clone
 
-Wrap [`gpt-cc`](../gpt-cc) (a LiteLLM proxy that lets Claude Code CLI talk to OpenAI models) into a multi-tenant SaaS: users register, log in, mint their own API keys, and the same key authenticates Claude Code through LiteLLM.
+Wrap [`gpt-cc`](../gpt-cc) (a LiteLLM proxy that lets Claude Code CLI talk to OpenAI models) into a shared platform: users register, log in, mint their own API keys, and the same key authenticates Claude Code through LiteLLM.
 
-This repo is the SaaS layer (FastAPI backend + Vite/React frontend). The LLM proxy itself stays unchanged.
+This repo is the platform layer (FastAPI backend + Vite/React frontend). The LLM proxy itself stays unchanged.
 
 ## Architecture
 

@@ -4,7 +4,7 @@
 
 ## 目标
 
-把 `gpt-cc`（LiteLLM 代理）包装成一个多租户 SaaS：用户能注册、登录、生成自己的 APIKey，用这个 key 让 Claude Code CLI 通过 LiteLLM 走 OpenAI/Anthropic 模型。
+把 `gpt-cc`（LiteLLM 代理）包装成共享平台：用户注册、登录���生成自己的 APIKey，用这个 key 让 Claude Code CLI 通过 LiteLLM 走 OpenAI/Anthropic 模型。
 
 ## 整体架构
 

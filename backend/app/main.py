@@ -42,6 +42,18 @@ class InternalOnlyMiddleware(BaseHTTPMiddleware):
         return await call_next(request)
 
 
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
+    """Attach common security response headers to every response."""
+
+    async def dispatch(self, request: Request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        return response
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     create_db_and_tables()
@@ -68,6 +80,10 @@ app.add_middleware(
 # This runs before any route handler or auth dependency, so even if
 # X-Internal-Token were leaked, external callers cannot reach these endpoints.
 app.add_middleware(InternalOnlyMiddleware)
+
+# SEC-2: Common security response headers on every response.
+# Intentionally omits CSP (breaks Vite dev mode) and HSTS (belongs on reverse proxy).
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 @app.exception_handler(AppError)

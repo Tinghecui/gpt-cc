@@ -40,6 +40,10 @@ def email_code_too_frequent(message: str = "Please wait before requesting anothe
     return AppError("email_code_too_frequent", message, 429)
 
 
+def rate_limit_exceeded(message: str = "Too many requests, please slow down") -> AppError:
+    return AppError("rate_limit_exceeded", message, 429)
+
+
 def unauthorized(message: str = "Authentication required") -> AppError:
     return AppError("unauthorized", message, 401)
 

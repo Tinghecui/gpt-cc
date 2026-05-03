@@ -15,6 +15,20 @@ from app.core.envelope import ok
 from app.core.utils import utcnow
 from app.db import get_session
 from app.deps import require_admin_user
+from app.schemas import (
+    AccountsStats,
+    AdminStatsResponse,
+    ClaudeAccountOut,
+    CreateClaudeAccountRequest,
+    CreateProxyRequest,
+    ProxiesStats,
+    ProxyCheckResponse,
+    ProxyOut,
+    RefreshAccountResponse,
+    TodayStats,
+    UpdateClaudeAccountRequest,
+    UpdateProxyRequest,
+)
 try:
     from app.models.claude_account import ClaudeAccount
 except ImportError:
@@ -425,7 +439,6 @@ def get_stats(
         if today_requests > 0:
             today_success_rate = round(today_success / today_requests * 100, 2)
 
-    from app.schemas import AccountsStats, ProxiesStats, TodayStats
     return ok(AdminStatsResponse(
         accounts=AccountsStats(
             total=accounts_total,

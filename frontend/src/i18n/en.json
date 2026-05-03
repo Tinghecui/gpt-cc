@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "reclaude",
-    "tagline": "Multi-tenant Claude API gateway"
+    "tagline": "Shared Claude API Platform"
   },
   "admin": {
     "nav": {

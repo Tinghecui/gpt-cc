@@ -6,12 +6,12 @@ import secrets
 from datetime import timedelta
 from typing import Optional
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from sqlmodel import Session, select
 
 from app.config import settings
 from app.core import auth as auth_core
-from app.core import errors
+from app.core import errors, rate_limit
 from app.core.crypto import decrypt_token, encrypt_token
 from app.core.envelope import ok
 from app.core.utils import ensure_aware, utcnow
@@ -41,6 +41,8 @@ POLL_INTERVAL_SECONDS = 2
 USER_CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
 USER_CODE_LENGTH = 8
 USER_CODE_RETRY_LIMIT = 5
+CLI_POLL_MAX_PER_MINUTE = 30
+CLI_DESCRIBE_MAX_PER_MINUTE = 30
 
 
 def _normalize_user_code(raw: str) -> str:
@@ -120,7 +122,17 @@ def cli_init(payload: CliInitRequest, session: Session = Depends(get_session)):
 
 
 @router.post("/poll")
-def cli_poll(payload: CliPollRequest, session: Session = Depends(get_session)):
+def cli_poll(payload: CliPollRequest, request: Request, session: Session = Depends(get_session)):
+    client_ip = request.client.host if request.client else "unknown"
+    if not rate_limit.check_and_mark_count(
+        f"cli_poll:{client_ip}", CLI_POLL_MAX_PER_MINUTE, 60
+    ):
+        wait = rate_limit.seconds_until_count_allowed(
+            f"cli_poll:{client_ip}", CLI_POLL_MAX_PER_MINUTE, 60
+        )
+        raise errors.rate_limit_exceeded(
+            f"Too many poll requests. Please wait {wait} seconds."
+        )
     record = session.exec(
         select(CliAuthSession).where(CliAuthSession.device_code == payload.device_code)
     ).first()
@@ -158,7 +170,17 @@ def cli_poll(payload: CliPollRequest, session: Session = Depends(get_session)):
 
 
 @router.post("/describe")
-def cli_describe(payload: CliDescribeRequest, session: Session = Depends(get_session)):
+def cli_describe(payload: CliDescribeRequest, request: Request, session: Session = Depends(get_session)):
+    client_ip = request.client.host if request.client else "unknown"
+    if not rate_limit.check_and_mark_count(
+        f"cli_describe:{client_ip}", CLI_DESCRIBE_MAX_PER_MINUTE, 60
+    ):
+        wait = rate_limit.seconds_until_count_allowed(
+            f"cli_describe:{client_ip}", CLI_DESCRIBE_MAX_PER_MINUTE, 60
+        )
+        raise errors.rate_limit_exceeded(
+            f"Too many describe requests. Please wait {wait} seconds."
+        )
     normalized = _normalize_user_code(payload.user_code)
     if not normalized:
         raise errors.cli_session_not_found("Invalid user_code")
@@ -231,6 +253,17 @@ def cli_approve(
         if record.status == "expired":
             raise errors.cli_session_expired("Authorization session has expired")
         raise errors.cli_session_already_consumed("Authorization session is no longer pending")
+
+    # Device quota check
+    device_count = len(
+        session.exec(
+            select(Device).where(Device.user_id == user.id)
+        ).all()
+    )
+    if device_count >= user.max_devices:
+        raise errors.device_limit_reached(
+            f"Device limit reached ({user.max_devices})"
+        )
 
     plain = auth_core.generate_api_key()
     api_key = ApiKey(

@@ -289,7 +289,7 @@ def reset_daily_usage(session: Session, now: Optional[datetime] = None) -> int:
         account.daily_used = 0
         # Set next reset to tomorrow midnight UTC
         account.daily_reset_at = datetime(
-            now.year, now.month, now.day
+            now.year, now.month, now.day, tzinfo=timezone.utc
         ) + timedelta(days=1)
         account.updated_at = now
         session.add(account)

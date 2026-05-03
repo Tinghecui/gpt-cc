@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "reclaude",
-    "tagline": "多租户 Claude API 网关"
+    "tagline": "Claude API 共享平台"
   },
   "admin": {
     "nav": {
